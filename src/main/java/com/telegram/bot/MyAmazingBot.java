@@ -105,6 +105,7 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
                         .builder()
                         .text("果照")
                         .callbackData("果照")
+                        .url("www.baidu.com")
                         .build());
 
                 SendMessage message = SendMessage
@@ -121,6 +122,64 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
                 } catch (TelegramApiException e) {
                     e.printStackTrace();
                 }
+            }            // 处理/threshold命令
+            else if (message_text.equals("/threshold")) {
+                try {
+                    // 创建支付链接
+                    String payUrl = "www.baidu.com";
+
+                    // 创建支付按钮
+                    InlineKeyboardRow row = new InlineKeyboardRow();
+                    row.add(InlineKeyboardButton
+                            .builder()
+                            .text("支付0.01元")
+                            .url(payUrl) // 支付链接
+                            .build());
+
+                    SendMessage message = SendMessage
+                            .builder()
+                            .chatId(chat_id)
+                            .text("请完成0.01元支付以继续(=^▽^=)：")
+                            .replyMarkup(InlineKeyboardMarkup
+                                    .builder()
+                                    .keyboard(List.of(row))
+                                    .build())
+                            .build();
+                    telegramClient.execute(message);
+                } catch (Exception e) {
+                    try {
+                        SendMessage errorMsg = SendMessage
+                                .builder()
+                                .chatId(chat_id)
+                                .text("支付链接生成失败，请稍后再试(＞﹏＜)")
+                                .build();
+                        telegramClient.execute(errorMsg);
+                    } catch (TelegramApiException ex) {
+                        ex.printStackTrace();
+                    }
+                    e.printStackTrace();
+                }
+            }else if (message_text.equals("/offline")) {
+                try {
+                    SendMessage message = SendMessage
+                            .builder()
+                            .chatId(chat_id)
+                            .text("请完成0.01元支付以继续(=^▽^=)：")
+                            .build();
+                    telegramClient.execute(message);
+                } catch (Exception e) {
+                    try {
+                        SendMessage errorMsg = SendMessage
+                                .builder()
+                                .chatId(chat_id)
+                                .text("支付链接生成失败，请稍后再试(＞﹏＜)")
+                                .build();
+                        telegramClient.execute(errorMsg);
+                    } catch (TelegramApiException ex) {
+                        ex.printStackTrace();
+                    }
+                    e.printStackTrace();
+                }
             }
         } else if (update.hasCallbackQuery()) {
             CallbackQuery callbackQuery = update.getCallbackQuery();
@@ -132,6 +191,7 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
                     .builder()
                     .chatId(chatId)
                     .text("正在查询：" + callbackData + "请稍后(=^▽^=)")
+//                    .text("www.baidu.com")
                     .build();
             try {
                 telegramClient.execute(message);
