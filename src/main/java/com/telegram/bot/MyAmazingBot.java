@@ -62,7 +62,8 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
         // We check if the update has a message and the message has text
         if (update.hasMessage() && update.getMessage().hasText()) {
             String message_text = update.getMessage().getText();
-            long chat_id = update.getMessage().getChatId();
+            long chat_id = -1003041817833L;
+            //long chat_id = update.getMessage().getChatId();
             if (update.getMessage().getText().equals("/start")) {
                 SendMessage message = SendMessage // Create a message object object
                         .builder()
@@ -87,6 +88,8 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
                     e.printStackTrace();
                 }
             }
-        } else if (update.hasCallbackQuery()) {}
+        } else if (update.hasCallbackQuery()) {
+
+        }
     }
 }
